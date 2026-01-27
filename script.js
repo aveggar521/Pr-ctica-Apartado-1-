@@ -1,38 +1,83 @@
-const apartado1 = document.querySelector("#a1");
+document.getElementById("btnA1").addEventListener("click", apartado1);
+document.getElementById("btnA2").addEventListener("click", apartado2);
+document.getElementById("btnA3").addEventListener("click", apartado3);
+document.getElementById("btnA4").addEventListener("click", apartado4);
 
-const apartado2 = document.querySelector("#a2");
-
-const apartado3 = document.querySelector("#a3");
-
-const apartado4 = document.querySelector("#a4");
-
-const boton1 = document.querySelector("#btnA1")
-
-const boton2 = document.querySelector("#btnA2")
-
-const boton3 = document.querySelector("#btnA3")
-
-const boton4 = document.querySelector("#btnA4")
-
-function a1funcion() {
+function apartado1() {
     let precio = 10;
+    let cantidad = 2;
 
-    let cantidad = 5;
+    let totalInicial = precio * cantidad;
 
-    let total = precio * cantidad
+    cantidad++;
+    let totalIncrementado = precio * cantidad;
 
-    cantidad++
-
-    total = precio * cantidad
-
-    apartado1.innerHTML = El precio es = ${precio}
+    document.getElementById("a1").innerHTML = `
+    <p>Precio: ${precio} €</p>
+    <p>Cantidad inicial: 2</p>
+    <p>Total inicial: ${totalInicial} €</p>
+    <hr>
+    <p>Cantidad tras incremento: ${cantidad}</p>
+    <p>Nuevo total: ${totalIncrementado} €</p>
+  `;
 }
 
-boton1.addEventListener('click', a1funcion)
-
-function a2funcion() {
+function apartado2() {
     let edad = 20;
+    let tieneCarnet = true;
 
-    let tieneCarnet
+    let esMayorEdad = edad >= 18;
+    let puedeConducir = esMayorEdad && tieneCarnet;
+
+    document.getElementById("a2").innerHTML = `
+    <p>Edad: ${edad}</p>
+    <p>Mayor de edad: ${esMayorEdad}</p>
+    <p>Tiene carnet: ${tieneCarnet}</p>
+    <p>Puede conducir: ${puedeConducir}</p>
+  `;
+}
+
+function apartado3() {
+    let x = 5;
+    let y = x++;
+
+    let resultado1 = `
+    <p>Usando x++</p>
+    <p>x: ${x}</p>
+    <p>y: ${y}</p>
+  `;
+
+    x = 5;
+    y = ++x;
+
+    let resultado2 = `
+    <p>Usando ++x</p>
+    <p>x: ${x}</p>
+    <p>y: ${y}</p>
+  `;
+
+    let sinParentesis = 2 + 3 * 4;
+    let conParentesis = (2 + 3) * 4;
+
+    document.getElementById("a3").innerHTML = `
+    ${resultado1}
+    <hr>
+    ${resultado2}
+    <hr>
+    <p>Expresión sin paréntesis (2 + 3 * 4): ${sinParentesis}</p>
+    <p>Expresión con paréntesis ((2 + 3) * 4): ${conParentesis}</p>
+  `;
+}
+
+function apartado4() {
+    let texto = "El número es ";
+    let numero = 10;
+
+    let resultado = texto + numero;
+
+    document.getElementById("a4").innerHTML = `
+    <p>Resultado: ${resultado}</p>
+    <p>Tipo del resultado: ${typeof resultado}</p>
+  `;
 }
 
